@@ -97,6 +97,9 @@ async function seedDemoAccount(now: Date) {
       name: "Developer",
       emailVerified: true,
       completedOnboardingAt: startOfUtcDay(now),
+      // Guests land in the inbox (welcome-redirect sends MAIL_CLIENT to /mail)
+      // instead of the AI Assistant page, which would start onboarding.
+      signupIntent: "MAIL_CLIENT",
       accounts: {
         create: {
           id: DEMO_ACCOUNT_IDS.account,

@@ -5,6 +5,7 @@ import prisma from "@/utils/prisma";
 import { PermissionsCheck } from "@/app/(app)/[emailAccountId]/PermissionsCheck";
 import { EmailLabelsProvider } from "@/providers/EmailLabelsProvider";
 import { ASSISTANT_ONBOARDING_COOKIE } from "@/utils/cookies";
+import { isInMemoryDemo } from "@/utils/demo-runtime/defaults";
 import { checkUserOwnsEmailAccount } from "@/utils/email-account";
 import { AIChatButton } from "@/app/(app)/[emailAccountId]/assistant/AIChatButton";
 import { AllRulesDisabledBanner } from "@/app/(app)/[emailAccountId]/assistant/AllRulesDisabledBanner";
@@ -29,7 +30,8 @@ export default async function AutomationPage({
   const viewedOnboarding =
     cookieStore.get(ASSISTANT_ONBOARDING_COOKIE)?.value === "true";
 
-  if (!viewedOnboarding) {
+  // The portfolio demo never sends guests through onboarding.
+  if (!viewedOnboarding && !isInMemoryDemo()) {
     const hasRule = await prisma.rule.findFirst({
       where: { emailAccountId },
       select: { id: true },
